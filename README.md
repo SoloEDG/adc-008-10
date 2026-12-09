@@ -34,6 +34,21 @@ CPU 为 steady_clock 真实批量内核墙钟时间：每组调用次数倍增�
 
 回放模式 `--mode replay --trace burst|sparse` 走同一队列与 Metal 路径：burst 为 128 个请求、计划间隔 0.025 ms；sparse 为 20 个请求、计划间隔 1 ms。向量由固定规则生成；报告附 `traceVersion`、模型和已接纳输入的 SHA-256。`--verify` 逐项与独立 double 累加参考核对，报告最大缩放误差；稳态性能测量不启用时 `verified=false` 且误差为 `null`，避免把参考计算放进服务关键路径。报告包含接纳/完成/拒绝/失败数、批次数与批大小、队列高水位、吞吐、p50/p95/p99 端到端延迟及原始样本、队列等待、GPU 时间。端到端延迟从实际接纳到 GPU 完成，含打包、提交、等待与读回，不含启动时模型/管线编译。进程报告的 `ownedMetalPeakBytes` 是服务自有 Metal 资源的 `allocatedSize` 合计，`sampledDevicePeakBytes` 是 `MTLDevice.currentAllocatedSize` 在创建和批完成处的采样高水位，`processPeakRssBytes` 是整个进程 RSS 高水位；三者均不等于物理显存驻留峰值。回放到达时间是实验负载，不是产品 SLO；尚无可用于题面的延迟或资源阈值。
 
+## 会话状态层（Session Manager）
+
+在无状态向量服务之上新增了会话编排层 `src/session.ts`（零运行时依赖的 TypeScript 核心）、HTTP/JSON 网关 `src/session-server.ts`、29 个 node:test 用例 `src/session.test.ts`、验收负载 `scripts/session-acceptance.ts` 与 Python 黑盒负载 `scripts/session_load.py`，完整契约与实测界限见 [SESSION.md](SESSION.md)。
+
+它保证：会话内结果按连续确认顺序演进；失败/超时/非法结果不推进游标；`(sessionId,key)` 逻辑身份下的并发重复合并为一次在途尝试、已确认重复直接回放且不调用后端、失败后同 key 重试使用新的唯一后端尝试 id；独立会话状态完全隔离，另一会话先完成不会改变本会话下一步的输入依据；每会话状态为有界 LRU 窗口（400 步长跑后约 3.5 KB），交错+重试负载下 384 个链步骤与独立双精度参考逐向量一致，成功请求 p95 约 6 ms（界限 25 ms）、层开销 p95 约 0.45 ms。
+
+```sh
+npm run test:session     # 会话状态机 29 个用例
+npm run accept:session   # 交错/重复/重试/占用/p95 验收，写 reports/session-acceptance.json
+npm run load:session     # 拉起 HTTP 网关并跑 Python 黑盒负载，写 reports/session-load.json
+npm run serve:session    # 启动会话 HTTP 网关（默认 127.0.0.1:8787，reference 后端）
+```
+
+`scripts/test-all.sh` 已改为跨平台：Linux 上运行 typecheck、全部 node:test、vite build、会话验收、g+++ASan/UBSan 的 CPU 算法测试与 Python HTTP 负载；macOS 上额外执行原有 `test:native`、`test-service.py` 与 clang ASan 路径。
+
 ## 验证与候选状态
 
 `npm run test:all` 覆盖手算矩阵、输入敏感性、重复执行、单元素/尾部、CPU ASan/UBSan、CPU/Metal double 参考差分、固定 seed、非法输入、请求身份与数值、突发/稀疏回放、前端类型/报告契约/构建。GPU 路径需要可访问的 Metal 设备；无设备时该项 blocked，不算通过。

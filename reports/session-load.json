@@ -1,0 +1,74 @@
+{
+  "schema": "session-load-python/v1",
+  "baseUrl": "http://127.0.0.1:52527",
+  "config": {
+    "base_url": "",
+    "port": 0,
+    "sessions": 12,
+    "steps": 12,
+    "duplicates": 3,
+    "max_rounds": 8,
+    "fault_rate": 0.12,
+    "latency_min": 1.0,
+    "latency_max": 4.0,
+    "window": 8,
+    "p95_bound_ms": 100.0,
+    "state_bound_bytes": 16384
+  },
+  "wallSeconds": 0.189,
+  "requestsSampled": 709,
+  "latencyMs": {
+    "p50": 1.7441,
+    "p95": 4.2581,
+    "p99": 5.8625,
+    "max": 7.1833
+  },
+  "maxPerSessionStateBytes": 3502,
+  "stateBytes": {
+    "load-s0": 3502,
+    "load-s1": 3502,
+    "load-s2": 3502,
+    "load-s3": 3502,
+    "load-s4": 3502,
+    "load-s5": 3502,
+    "load-s6": 3502,
+    "load-s7": 3502,
+    "load-s8": 3502,
+    "load-s9": 3502,
+    "load-s10": 3502,
+    "load-s11": 3502
+  },
+  "failedRoundsObserved": 14,
+  "coalescedCalls": 282,
+  "replayedCalls": 144,
+  "correctnessCheckedVectors": 144,
+  "mismatches": [],
+  "checks": [
+    {
+      "name": "all chains match independent Python reference",
+      "ok": true,
+      "detail": "checked=144 mismatches=0"
+    },
+    {
+      "name": "all sessions completed",
+      "ok": true,
+      "detail": "sessions=12"
+    },
+    {
+      "name": "retry failures recovered",
+      "ok": true,
+      "detail": "injected/observed failed rounds=14"
+    },
+    {
+      "name": "per-session state bytes bound",
+      "ok": true,
+      "detail": "maxStateBytes=3502 bound=16384"
+    },
+    {
+      "name": "per-request p95 latency bound",
+      "ok": true,
+      "detail": "p95=4.258ms bound=100.0 n=709 p50=1.744 p99=5.862"
+    }
+  ],
+  "pass": true
+}

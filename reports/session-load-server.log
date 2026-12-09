@@ -1,0 +1,2 @@
+[session-server] backend=reference listening on http://127.0.0.1:52527
+[session-server] shutting down

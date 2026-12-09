@@ -1,0 +1,228 @@
+{
+  "schema": "session-acceptance/v1",
+  "generatedAt": "2026-12-09T10:05:12.950Z",
+  "finishedAt": "2026-12-09T10:05:13.131Z",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "arm64"
+  },
+  "config": {
+    "sessions": 16,
+    "steps": 24,
+    "duplicates": 3,
+    "replayPerStep": 2,
+    "faultRate": 0.12,
+    "maxRetryRounds": 8,
+    "latencyMinMs": 1,
+    "latencyMaxMs": 4,
+    "p95BoundMs": 25,
+    "overheadP95BoundMs": 5,
+    "stateBytesBound": 16384,
+    "longSteps": 400,
+    "seed": 20261209,
+    "jsonOnly": false
+  },
+  "bounds": {
+    "p95SuccessMs": 25,
+    "overheadP95Ms": 5,
+    "perSessionStateBytes": 16384
+  },
+  "pass": true,
+  "checks": [
+    {
+      "name": "isolation/A-first-step-pending",
+      "ok": true,
+      "detail": "A/a1 state=pending"
+    },
+    {
+      "name": "isolation/B-completes-correctly-while-A-blocked",
+      "ok": true,
+      "detail": "B steps=8"
+    },
+    {
+      "name": "isolation/A-cursor-unchanged-by-B",
+      "ok": true,
+      "detail": "A cursor must stay null before A/a1 confirms"
+    },
+    {
+      "name": "isolation/A-chain-correct-after-B-finished-first",
+      "ok": true,
+      "detail": "A steps=8"
+    },
+    {
+      "name": "isolation/A-next-basis-from-A-confirmed-output",
+      "ok": true,
+      "detail": "A/a2 input equals project(A/a1 output)"
+    },
+    {
+      "name": "isolation/A-basis-not-any-B-vector",
+      "ok": true,
+      "detail": "compared against 8 B input vectors"
+    },
+    {
+      "name": "load/final-and-each-step-match-reference-chain",
+      "ok": true,
+      "detail": "checked=384 mismatches=0"
+    },
+    {
+      "name": "load/all-logical-steps-confirmed-exactly-once",
+      "ok": true,
+      "detail": "confirmed=384 expected=384",
+      "metrics": {
+        "confirmed": 384
+      }
+    },
+    {
+      "name": "load/failures-exercised-and-recovered",
+      "ok": true,
+      "detail": "failedRounds=74 injectedFaults=74 backendAttempts=458"
+    },
+    {
+      "name": "load/concurrent-duplicates-coalesced",
+      "ok": true,
+      "detail": "coalescedCalls=1374"
+    },
+    {
+      "name": "load/confirmed-duplicates-replayed",
+      "ok": true,
+      "detail": "duplicatedCalls=928"
+    },
+    {
+      "name": "load/per-request-success-p95-within-bound",
+      "ok": true,
+      "detail": "successP95=5.487ms bound=25 successCount=2464",
+      "metrics": {
+        "p50Ms": 2.8113904999999946,
+        "p95Ms": 5.486545199999995,
+        "p99Ms": 5.9039842100000035,
+        "maxMs": 6.111075000000007
+      }
+    },
+    {
+      "name": "load/manager-all-call-p95-within-bound",
+      "ok": true,
+      "detail": "allCallP95=5.563ms count=2760"
+    },
+    {
+      "name": "footprint/long-session-state-bounded",
+      "ok": true,
+      "detail": "steps=400 stateBytes=3520 records=8 bound=16384",
+      "metrics": {
+        "64": 3496,
+        "128": 3520,
+        "256": 3520,
+        "400": 3520,
+        "stateBytes": 3520,
+        "records": 8
+      }
+    },
+    {
+      "name": "footprint/many-sessions-per-session-bound",
+      "ok": true,
+      "detail": "maxPerSessionBytes=3424 bound=16384"
+    },
+    {
+      "name": "overhead/bounded-concurrency-p95-within-bound",
+      "ok": true,
+      "detail": "n=4000 concurrency=64 p50=0.268ms p95=0.572ms bound=5 wall=29.2ms",
+      "metrics": {
+        "p50Ms": 0.26787649999999985,
+        "p95Ms": 0.5724745000000012,
+        "p99Ms": 0.868165000000007,
+        "maxMs": 1.2685069999999996
+      }
+    },
+    {
+      "name": "overhead/serial-per-call-p95-negligible",
+      "ok": true,
+      "detail": "serial n=2000 p95=0.0085ms mean=0.0059ms wall=13.6ms",
+      "metrics": {
+        "serialP95Ms": 0.008499999999997954,
+        "serialMeanMs": 0.005915762000000001
+      }
+    }
+  ],
+  "scenarios": {
+    "isolation": {
+      "durationMs": 9.155051,
+      "aStepCount": 8,
+      "bStepCount": 8,
+      "a2BasisMatches": true,
+      "noCrossSessionContamination": true
+    },
+    "load": {
+      "wallMs": 110.16739800000002,
+      "sessions": 16,
+      "stepsPerSession": 24,
+      "logicalSteps": 384,
+      "submittedCalls": 2760,
+      "confirmedCommits": 384,
+      "failedRounds": 74,
+      "duplicateReplays": 928,
+      "coalescedCalls": 1374,
+      "injectedFaults": 74,
+      "backendAttempts": 458,
+      "successLatency": {
+        "count": 2464,
+        "meanMs": 2.0500753356331147,
+        "p50Ms": 2.8113904999999946,
+        "p95Ms": 5.486545199999995,
+        "p99Ms": 5.9039842100000035,
+        "maxMs": 6.111075000000007,
+        "minMs": 0.0019160000000084665
+      },
+      "managerAllCallLatency": {
+        "count": 2760,
+        "meanMs": 2.180145022101448,
+        "p50Ms": 2.8310989999999947,
+        "p95Ms": 5.562604999999995,
+        "p99Ms": 5.896272589999995,
+        "maxMs": 6.1095749999999995,
+        "minMs": 0.0016250000000042064
+      },
+      "correctness": {
+        "checkedVectors": 384,
+        "mismatches": 0
+      },
+      "maxRoundsUsed": 4
+    },
+    "footprint": {
+      "longSession": {
+        "stateBytes": 3520,
+        "records": 8,
+        "checkpoints": {
+          "64": 3496,
+          "128": 3520,
+          "256": 3520,
+          "400": 3520
+        }
+      },
+      "maxPerSessionBytes32": 3424
+    },
+    "overhead": {
+      "requests": 4000,
+      "concurrency": 64,
+      "wallMs": 29.221077000000008,
+      "latency": {
+        "count": 4000,
+        "meanMs": 0.2920922282500001,
+        "p50Ms": 0.26787649999999985,
+        "p95Ms": 0.5724745000000012,
+        "p99Ms": 0.868165000000007,
+        "maxMs": 1.2685069999999996,
+        "minMs": 0.0519170000000031
+      },
+      "serial": {
+        "wallMs": 13.573200000000014,
+        "count": 2000,
+        "meanMs": 0.005915762000000001,
+        "p50Ms": 0.004542000000014923,
+        "p95Ms": 0.008499999999997954,
+        "p99Ms": 0.029047829999975926,
+        "maxMs": 0.34904399999999214,
+        "minMs": 0.0034589999999923293
+      }
+    }
+  }
+}

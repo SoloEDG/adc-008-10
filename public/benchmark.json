@@ -1,0 +1,475 @@
+{
+  "generatedAt": "2026-12-09T05:08:58.429405+00:00",
+  "reports": [
+    {
+      "status": "measured",
+      "schemaVersion": 1,
+      "backend": "cpu",
+      "device": "arm64",
+      "compiler": "21.0.0 (clang-2100.1.1.101)",
+      "os": "Darwin 25.5.0",
+      "seed": 20261209,
+      "warmups": 3,
+      "repeats": 11,
+      "timingScope": "CPU repeated kernel batch wall time per invocation (batch >=0.1ms); allocation excluded",
+      "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+      "results": [
+        {
+          "m": 32,
+          "k": 64,
+          "n": 48,
+          "valid": true,
+          "checksum": 1545.434675,
+          "unfused": {
+            "samplesMs": [
+              0.00925,
+              0.00926825,
+              0.009234375,
+              0.009046875,
+              0.00925,
+              0.0082604375,
+              0.00924475,
+              0.0091615,
+              0.0082734375,
+              0.0082448125,
+              0.008263
+            ],
+            "medianMs": 0.0091615,
+            "bufferBytes": 39104,
+            "passes": 3,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07,
+            "batchIterations": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ]
+          },
+          "fused": {
+            "samplesMs": [
+              0.0076796875,
+              0.008013,
+              0.0075806875,
+              0.008109375,
+              0.0074921875,
+              0.008122375,
+              0.0078306875,
+              0.008221375,
+              0.0078515625,
+              0.0081275625,
+              0.007984375
+            ],
+            "medianMs": 0.007984375,
+            "bufferBytes": 26816,
+            "passes": 1,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07,
+            "batchIterations": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "m": 127,
+          "k": 65,
+          "n": 131,
+          "valid": true,
+          "checksum": 18395.84805,
+          "unfused": {
+            "samplesMs": [
+              0.0870835,
+              0.0873125,
+              0.0870835,
+              0.087146,
+              0.0871455,
+              0.0870415,
+              0.085417,
+              0.0870835,
+              0.084229,
+              0.084708,
+              0.084417
+            ],
+            "medianMs": 0.0870835,
+            "bufferBytes": 267248,
+            "passes": 3,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07,
+            "batchIterations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "fused": {
+            "samplesMs": [
+              0.074375,
+              0.073771,
+              0.0742295,
+              0.086396,
+              0.0737705,
+              0.073833,
+              0.0739375,
+              0.0692085,
+              0.067208,
+              0.0658335,
+              0.0676665
+            ],
+            "medianMs": 0.073771,
+            "bufferBytes": 134152,
+            "passes": 1,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07,
+            "batchIterations": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "m": 256,
+          "k": 256,
+          "n": 256,
+          "valid": true,
+          "checksum": 139449.0258,
+          "unfused": {
+            "samplesMs": [
+              1.129875,
+              1.091625,
+              1.115292,
+              1.120291,
+              1.07275,
+              1.095375,
+              1.140416,
+              1.103167,
+              1.102583,
+              1.113167,
+              1.126667
+            ],
+            "medianMs": 1.113167,
+            "bufferBytes": 1311744,
+            "passes": 3,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "fused": {
+            "samplesMs": [
+              1.096917,
+              1.024834,
+              1.067208,
+              1.039,
+              1.044084,
+              1.090792,
+              1.066541,
+              1.083042,
+              1.083709,
+              1.066917,
+              1.07775
+            ],
+            "medianMs": 1.067208,
+            "bufferBytes": 787456,
+            "passes": 1,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "processPeakRssBytes": 7733248
+    },
+    {
+      "status": "measured",
+      "schemaVersion": 1,
+      "backend": "metal",
+      "device": "Apple M4",
+      "compiler": "21.0.0 (clang-2100.1.1.101)",
+      "os": "Darwin 25.5.0",
+      "seed": 20261209,
+      "warmups": 3,
+      "repeats": 11,
+      "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+      "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+      "results": [
+        {
+          "m": 32,
+          "k": 64,
+          "n": 48,
+          "valid": true,
+          "checksum": 1545.434675,
+          "unfused": {
+            "samplesMs": [
+              0.02358333313,
+              0.0229999996,
+              0.02341666641,
+              0.0229999996,
+              0.02291666624,
+              0.02295833292,
+              0.0229999996,
+              0.02295833292,
+              0.02295833292,
+              0.0229999996,
+              0.02295833383
+            ],
+            "medianMs": 0.0229999996,
+            "bufferBytes": 39104,
+            "passes": 3,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "fused": {
+            "samplesMs": [
+              0.01975000032,
+              0.01983333368,
+              0.030541667,
+              0.01987500036,
+              0.0200000004,
+              0.01991666704,
+              0.01987500036,
+              0.01995833372,
+              0.01983333368,
+              0.01975000032,
+              0.01983333277
+            ],
+            "medianMs": 0.01987500036,
+            "bufferBytes": 26816,
+            "passes": 1,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "m": 127,
+          "k": 65,
+          "n": 131,
+          "valid": true,
+          "checksum": 18395.84805,
+          "unfused": {
+            "samplesMs": [
+              0.0240833333,
+              0.02462500015,
+              0.02425000002,
+              0.02475000019,
+              0.02466666592,
+              0.02412499998,
+              0.02462500015,
+              0.02416666666,
+              0.02462499924,
+              0.0240833333,
+              0.02462500015
+            ],
+            "medianMs": 0.02462499924,
+            "bufferBytes": 267248,
+            "passes": 3,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "fused": {
+            "samplesMs": [
+              0.01949999933,
+              0.01999999949,
+              0.01950000023,
+              0.01995833281,
+              0.02670833328,
+              0.01950000023,
+              0.01991666613,
+              0.01949999933,
+              0.02162499914,
+              0.01941666596,
+              0.0200000004
+            ],
+            "medianMs": 0.01991666613,
+            "bufferBytes": 134152,
+            "passes": 1,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "m": 256,
+          "k": 256,
+          "n": 256,
+          "valid": true,
+          "checksum": 139449.0258,
+          "unfused": {
+            "samplesMs": [
+              0.2393749992,
+              0.2339583334,
+              0.2384166664,
+              0.2332083332,
+              0.2317500002,
+              0.2277500007,
+              0.2262500002,
+              0.2288750002,
+              1.830416666,
+              0.2268749995,
+              0.2289999993
+            ],
+            "medianMs": 0.2317500002,
+            "bufferBytes": 1311744,
+            "passes": 3,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "fused": {
+            "samplesMs": [
+              0.2205416667,
+              0.2147499999,
+              0.2213333337,
+              0.2207083335,
+              0.2213749995,
+              0.2195000006,
+              0.2197499998,
+              0.2214999995,
+              0.2167500006,
+              0.2183750003,
+              0.2202916667
+            ],
+            "medianMs": 0.2202916667,
+            "bufferBytes": 787456,
+            "passes": 1,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06,
+            "batchIterations": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "processPeakRssBytes": 16924672
+    }
+  ]
+}

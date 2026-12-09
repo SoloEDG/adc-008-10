@@ -1,0 +1,29 @@
+{
+  "name": "adc-008",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "test": "tsx --test src/domain.test.ts",
+    "build:native": "sh scripts/build-native.sh",
+    "test:native": "npm run build:native && python3 scripts/test-native.py",
+    "bench:native": "npm run build:native && python3 scripts/benchmark.py",
+    "test:all": "sh scripts/test-all.sh"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}
